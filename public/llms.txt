@@ -28,11 +28,13 @@ Based in India, Suprabhat has delivered with distributed teams in Denmark and Ch
   - Case study: https://suprabhat-dev.com/work/react-inp-chunker/
   - Install: npm install react-inp-chunker
 
-- [Suprabhat Lab](https://lab.suprabhat-dev.com/): free, open frontend tools and explainers. No sign-up, tracking, or cookies. English only for now.
+- [Suprabhat's Lab](https://lab.suprabhat-dev.com/): six free, open frontend tools and explainers for CSS and accessibility. No sign-up, tracking, or cookies. English only for now.
   - Source: https://github.com/suprabhat02/lab-suprabhat (MIT license)
   - [Selector Playground](https://lab.suprabhat-dev.com/playground/): type a CSS selector and see each part, its specificity contribution, and warnings about deprecated or risky patterns.
   - [Stylesheet Audit](https://lab.suprabhat-dev.com/stylesheet-audit/): audit pasted CSS with a specificity graph, a sortable selector table, layer order, and findings.
   - [Accessible Name Wars](https://lab.suprabhat-dev.com/accessible-name/): find which label names a button, link, input, or image by following the accessible name algorithm.
+  - [Focus Order Trace](https://lab.suprabhat-dev.com/focus-order/): paste HTML to see the order the Tab key follows, and spot positive tabindex jumps, stops with no role or name, and controls out of reach.
+  - [Popover Wiring Map](https://lab.suprabhat-dev.com/popover-wiring/): map pasted markup's buttons to the popovers and dialogs they open, trace commands, find broken targets, and see what outside clicks can dismiss.
 - [CSS Specificity Wars](https://lab.suprabhat-dev.com/specificity/): the lab's first tool compares CSS selectors and explains which wins. Per-selector scores and per-part breakdowns, nesting expansion, a seven-step cascade resolver that marks the deciding step, fix suggestions using :where(), @layer, and !important as a last resort, and shareable links.
   - Source: https://github.com/suprabhat02/lab-suprabhat (MIT license)
   - Case study: https://suprabhat-dev.com/work/css-specificity-wars/
