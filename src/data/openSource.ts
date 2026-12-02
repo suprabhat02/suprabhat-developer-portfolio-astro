@@ -87,6 +87,46 @@ export const cssSpecificityWars = {
   },
 } as const satisfies OpenSourceProject;
 
+/**
+ * Every tool on lab.suprabhat-dev.com, in the lab's own order (its `order` front matter). Names are
+ * product names and stay in English in every locale. Update this list when the lab adds a tool.
+ */
+export const labTools = [
+  {
+    name: 'CSS Specificity Wars',
+    href: 'https://lab.suprabhat-dev.com/specificity/',
+  },
+  {
+    name: 'Selector Playground',
+    href: 'https://lab.suprabhat-dev.com/playground/',
+  },
+  {
+    name: 'Stylesheet Audit',
+    href: 'https://lab.suprabhat-dev.com/stylesheet-audit/',
+  },
+  {
+    name: 'Accessible Name Wars',
+    href: 'https://lab.suprabhat-dev.com/accessible-name/',
+  },
+  {
+    name: 'Focus Order Trace',
+    href: 'https://lab.suprabhat-dev.com/focus-order/',
+  },
+  {
+    name: 'Popover Wiring Map',
+    href: 'https://lab.suprabhat-dev.com/popover-wiring/',
+  },
+] as const satisfies readonly {
+  readonly name: string;
+  readonly href: `https://lab.suprabhat-dev.com/${string}/`;
+}[];
+
+/** The tool names as one list in the locale's own grammar ("A, B and C", "A, B y C", "A وB وC"). */
+const labToolList = (locale: Locale): string =>
+  new Intl.ListFormat(locale, { type: 'conjunction' }).format(
+    labTools.map((tool) => tool.name),
+  );
+
 /** Canonical JSON-LD @id the lab uses, so both sites describe one entity. */
 export const CSS_SPECIFICITY_WARS_ENTITY_ID: `${typeof cssSpecificityWars.links.live}#app` =
   'https://lab.suprabhat-dev.com/specificity/#app';
@@ -277,7 +317,7 @@ export const cssSpecificityWarsCopy = {
     ],
     docsLabel: 'Open tool (English)',
     meta: 'MIT · Astro 7 · TypeScript · CSS',
-    lab: 'Suprabhat Lab offers free, open frontend tools and explainers. No sign-up, tracking, or cookies. English only for now. Its tools are CSS Specificity Wars, Selector Playground, Stylesheet Audit and Accessible Name Wars.',
+    lab: `Suprabhat's Lab offers free, open frontend tools and explainers. No sign-up, tracking, or cookies. English only for now. Its tools are ${labToolList('en')}.`,
     engine:
       'Built with Astro 7, strict TypeScript, and plain modern CSS using @layer, without a UI framework. The engine is pure TypeScript with no DOM dependency.',
     verification:
@@ -304,7 +344,7 @@ export const cssSpecificityWarsCopy = {
     ],
     docsLabel: 'Abrir herramienta (en inglés)',
     meta: 'MIT · Astro 7 · TypeScript · CSS',
-    lab: 'Suprabhat Lab ofrece herramientas frontend y explicaciones gratuitas y abiertas. Sin registro, seguimiento ni cookies. Por ahora, solo en inglés. Sus herramientas son CSS Specificity Wars, Selector Playground, Stylesheet Audit y Accessible Name Wars.',
+    lab: `Suprabhat's Lab ofrece herramientas frontend y explicaciones gratuitas y abiertas. Sin registro, seguimiento ni cookies. Por ahora, solo en inglés. Sus herramientas son ${labToolList('es')}.`,
     engine:
       'Desarrollada con Astro 7, TypeScript estricto y CSS moderno con @layer, sin framework de interfaz. El motor es TypeScript puro y no depende del DOM.',
     verification:
@@ -331,7 +371,7 @@ export const cssSpecificityWarsCopy = {
     ],
     docsLabel: 'افتح الأداة (بالإنجليزية)',
     meta: 'MIT · Astro 7 · TypeScript · CSS',
-    lab: 'يقدم Suprabhat Lab أدوات وشروحات مجانية ومفتوحة للواجهات الأمامية. بلا تسجيل أو تتبع أو ملفات تعريف ارتباط. متاح بالإنجليزية فقط حاليًا. أدواته هي CSS Specificity Wars وSelector Playground وStylesheet Audit وAccessible Name Wars.',
+    lab: `يقدم Suprabhat's Lab أدوات وشروحات مجانية ومفتوحة للواجهات الأمامية. بلا تسجيل أو تتبع أو ملفات تعريف ارتباط. متاح بالإنجليزية فقط حاليًا. أدواته هي ${labToolList('ar')}.`,
     engine:
       'بُنيت باستخدام Astro 7 وTypeScript الصارم وCSS الحديث مع \u2066@layer\u2069، دون إطار عمل للواجهة. المحرك مكتوب بلغة TypeScript الخالصة ولا يعتمد على DOM.',
     verification:
@@ -1203,13 +1243,18 @@ export const getCssSpecificityWarsCaseStudy = (locale: Locale): CaseStudy => {
   return {
     slug: cssSpecificityWars.id,
     datePublished: '2026-11-12',
-    dateModified: '2026-11-12',
+    dateModified: '2026-12-02',
     title: cssSpecificityWars.name,
     seoTitle: `${cssSpecificityWars.name} | ${copy.eyebrow}`,
     description: copy.description,
     eyebrow: copy.eyebrow,
     summary: copy.tagline,
     confidentialityNote: copy.lab,
+    labTools: labTools.map((tool) => ({
+      label: tool.name,
+      href: tool.href,
+      language: 'en' as const,
+    })),
     meta: [
       ...base.meta
         .slice(0, 1)

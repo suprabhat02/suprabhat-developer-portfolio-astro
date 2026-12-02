@@ -54,6 +54,26 @@ const label = (key: MessageKey) => t(locale, key);
         {label('caseStudy.confidentiality')}
       </h2>
       <p>{caseStudy.confidentialityNote}</p>
+      {
+        caseStudy.labTools && (
+          <nav aria-label={label('nav.lab')}>
+            <ul class="case-study-project-links case-study-lab-tools">
+              {caseStudy.labTools.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    hreflang={
+                      link.language !== locale ? link.language : undefined
+                    }
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
     </aside>
 
     {
@@ -284,6 +304,14 @@ const label = (key: MessageKey) => t(locale, key);
     font-size: 0.82rem;
     line-height: 1.4;
     text-transform: uppercase;
+  }
+
+  .case-study-lab-tools {
+    margin-block-start: 0.75rem;
+  }
+
+  .case-study-lab-tools a {
+    min-block-size: 1.5rem;
   }
 
   .case-study-note p {

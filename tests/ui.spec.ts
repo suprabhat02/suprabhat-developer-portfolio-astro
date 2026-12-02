@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { axe, scrollToVisible, setPreference } from './helpers';
 import { getArticleScene } from '../src/components/fx/scenes';
+import { labTools } from '../src/data/openSource';
 
 test('article artwork follows its slug even when posts are reordered or unknown', async ({
   page,
@@ -754,6 +755,23 @@ test('Lab web tool has localized cards and accessible case studies without packa
       }
       await page.goto(`${prefix}/work/css-specificity-wars/`);
       await expect(page.locator('h1')).toHaveText('CSS Specificity Wars');
+      const toolLinks = page.locator('.case-study-lab-tools a');
+      await expect(toolLinks).toHaveCount(labTools.length);
+      expect(
+        await toolLinks.evaluateAll((links) =>
+          links.map((link) => [
+            link.textContent?.trim(),
+            link.getAttribute('href'),
+            link.getAttribute('hreflang'),
+          ]),
+        ),
+      ).toEqual(
+        labTools.map((tool) => [
+          tool.name,
+          tool.href,
+          locale === 'en' ? null : 'en',
+        ]),
+      );
       await expect(
         page.locator(
           '.case-study-install, .case-study-project .copy-btn, .case-study-project a[href*="npmjs.com"]',
