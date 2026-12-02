@@ -58,6 +58,8 @@ export interface CaseStudy {
   eyebrow: string;
   summary: string;
   confidentialityNote: string;
+  /** Links to every lab tool; only the lab's own case study has them. */
+  labTools?: readonly CaseStudyLink[];
   meta: readonly CaseStudyMetric[];
   tags: readonly string[];
   proof: readonly CaseStudyProof[];
