@@ -16,26 +16,26 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.10",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.5",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/geist-mono": "^5.3.0",
-    "astro": "^7.4.12",
-    "react-smart-copy": "1.14.0",
-    "sharp": "^0.35.5"
+    "astro": "^7.4.14",
+    "react-smart-copy": "1.32.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
-    "eslint": "^10.15.0",
-    "eslint-plugin-astro": "^3.2.1",
-    "lighthouse": "13.6.0",
-    "prettier": "^3.10.1",
+    "@playwright/test": "^1.65.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "lighthouse": "13.7.0",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^0.14.1",
     "svgo": "^4.1.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.73.0"
+    "typescript-eslint": "^8.74.0"
   },
   "overrides": {
     "lighthouse": {
