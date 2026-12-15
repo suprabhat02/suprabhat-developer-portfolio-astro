@@ -10,6 +10,7 @@ import PalettePicker from '../components/fx/PalettePicker.astro';
 import {
   getProfile,
   profileAlternateNames,
+  profileOccupationNames,
   profilePageModified,
   profileStack,
 } from '../data/profile';
@@ -134,7 +135,13 @@ const combinedSchema = {
       name: SITE_NAME,
       alternateName: profileAlternateNames,
       jobTitle: profile.title,
-      hasOccupation: { '@type': 'Occupation', name: profile.title },
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: profile.title,
+        // Other names for the same role that people search for. Each matches
+        // a title or stack in src/data/experience.ts; no ranking claims.
+        alternateName: [...profileOccupationNames],
+      },
       alumniOf: {
         '@type': 'EducationalOrganization',
         name: 'Visvesvaraya Technological University',

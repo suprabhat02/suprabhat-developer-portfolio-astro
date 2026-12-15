@@ -252,10 +252,11 @@ Open Graph titles and descriptions use the route title and description below thr
 
 ### `/`
 
-- Title: Suprabhat Kumar | Senior React Frontend Engineer India
-- Description: Senior React frontend engineer in India with 6+ years building SaaS dashboards, design systems, accessible interfaces, and fast web products.
-- Primary keyword: senior React frontend engineer India
-- Secondary keywords: React TypeScript consultant; SaaS dashboard developer; frontend performance; remote frontend engineer
+- Title: Suprabhat Kumar | Frontend Engineer, React & Next.js
+- Description: Suprabhat Kumar is a Senior Frontend Engineer in India, building React, Next.js and TypeScript interfaces, SaaS dashboards and accessible design systems.
+- Primary keyword: frontend engineer React Next.js (with the name)
+- Secondary keywords: senior frontend developer India; React developer; Next.js developer; SaaS dashboard developer
+- Schema: the Person's `Occupation` lists `profileOccupationNames` from `src/data/profile.ts` as `alternateName`, so the role names people search for are tied to one entity without repeating them in the copy.
 - Entities: Suprabhat Kumar; React; TypeScript; SaaS; Noida Extension; India
 
 ### `/work`

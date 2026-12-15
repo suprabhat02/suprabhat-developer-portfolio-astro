@@ -5,7 +5,7 @@ import { getProfile, profile, profileStack } from '../data/profile';
 import { reactSmartCopy, reactInpChunker } from '../data/openSource';
 
 const en = {
-  'seo.homeTitle': `${profile.name} | Frontend Engineer, React & TypeScript`,
+  'seo.homeTitle': `${profile.name} | Frontend Engineer, React & Next.js`,
   'seo.smartCopyDescription': `${profile.name}'s react-smart-copy: an open-source React copy to clipboard and paste library with typed errors and screen-reader announcements.`,
   'seo.inpChunkerDescription': `${profile.name}'s react-inp-chunker: an open-source React and TypeScript library that splits heavy work into short slices to protect INP.`,
   'seo.designSystemDescription':
@@ -16,7 +16,7 @@ const en = {
     'An anonymized frontend case study about improving perceived speed, rendering stability, asset delivery, and Core Web Vitals for a complex product UI.',
   'seo.minimalUiDescription':
     'See how hierarchy, spacing, typography, focused content, and restrained interaction make professional websites easier to understand and use.',
-  'seo.homeDescription': `${profile.name} is a Senior Frontend Engineer in India, building React and TypeScript interfaces, SaaS dashboards and accessible design systems.`,
+  'seo.homeDescription': `${profile.name} is a Senior Frontend Engineer in India, building React, Next.js and TypeScript interfaces, SaaS dashboards and accessible design systems.`,
   'seo.workDescription': `Explore ${profile.name}'s case studies on React dashboards, design systems, accessibility, web performance, localization and browser testing.`,
   'seo.blogDescription': `Read ${profile.name}'s articles on React, frontend architecture, accessibility, performance, code review and maintainable design systems.`,
   'seo.servicesDescription':
@@ -530,7 +530,7 @@ const es: Translations = {
   'nav.home': 'Inicio',
   'seo.sectionImageAlt': '{title} - Suprabhat Kumar',
   'identity.summary': `${profile.name} es ${getProfile('es').title}. Su stack principal incluye ${new Intl.ListFormat('es').format(profileStack)}.`,
-  'seo.homeTitle': `${profile.name} | Ingeniero frontend, React y TypeScript`,
+  'seo.homeTitle': `${profile.name} | Ingeniero frontend, React y Next.js`,
   'seo.smartCopyDescription': `react-smart-copy de ${profile.name}: biblioteca TypeScript para copiar al portapapeles y pegar en React, con errores tipados y anuncios accesibles.`,
   'seo.inpChunkerDescription': `react-inp-chunker de ${profile.name}: biblioteca React y TypeScript que divide tareas pesadas en franjas y cede el hilo principal para cuidar el INP.`,
   'seo.designSystemDescription':
@@ -541,7 +541,7 @@ const es: Translations = {
     'Caso de estudio anonimizado sobre velocidad percibida, estabilidad del renderizado, carga de recursos y Core Web Vitals en una interfaz de producto.',
   'seo.minimalUiDescription':
     'Por qué un diseño minimalista convierte mejor: jerarquía, espaciado, tipografía, contenido enfocado e interacción contenida en sitios profesionales.',
-  'seo.homeDescription': `${profile.name} es ingeniero frontend sénior en India. Crea interfaces con React y TypeScript, paneles SaaS y sistemas de diseño accesibles.`,
+  'seo.homeDescription': `${profile.name} es ingeniero frontend sénior en India. Crea interfaces con React, Next.js y TypeScript, paneles SaaS y sistemas de diseño accesibles.`,
   'seo.workDescription': `Casos de estudio de ${profile.name} sobre paneles SaaS, sistemas de diseño, rendimiento React, accesibilidad y pruebas de navegador.`,
   'seo.blogDescription': `Artículos de ${profile.name} sobre React, arquitectura frontend, accesibilidad, rendimiento, revisión de código y sistemas de diseño.`,
   'seo.servicesDescription': `Contrata a ${profile.name}, desarrollador React y TypeScript sénior: auditorías de Core Web Vitals e INP, accesibilidad, paneles SaaS y sistemas de diseño.`,
@@ -1081,7 +1081,7 @@ const ar: Translations = {
   'nav.home': 'الرئيسية',
   'seo.sectionImageAlt': '{title} - سوبرابهات كومار',
   'identity.summary': `${profile.name} هو ${getProfile('ar').title}. تشمل تقنياته الأساسية ${new Intl.ListFormat('ar').format(profileStack)}.`,
-  'seo.homeTitle': 'سوبرابهات كومار | مهندس واجهات أمامية، React وTypeScript',
+  'seo.homeTitle': 'سوبرابهات كومار | مهندس واجهات أمامية، React وNext.js',
   'seo.smartCopyDescription':
     'مكتبة react-smart-copy من تطوير سوبرابهات كومار تستخدم TypeScript لإدارة النسخ إلى الحافظة واللصق في React، مع أخطاء محددة الأنواع وإعلانات لقارئات الشاشة.',
   'seo.inpChunkerDescription':
@@ -1095,7 +1095,7 @@ const ar: Translations = {
   'seo.minimalUiDescription':
     'كيف تُسهم الهرمية والمسافات والطباعة والمحتوى المركّز والتفاعل المتحفَّظ في مساعدة المواقع الاحترافية على التواصل بوضوح وتحويل الزوّار بأقلّ احتكاك.',
   'seo.homeDescription':
-    'سوبرابهات كومار مهندس واجهات أمامية أول في الهند، يبني واجهات React وTypeScript ولوحات بيانات SaaS وأنظمة تصميم متاحة وسهلة الصيانة.',
+    'سوبرابهات كومار مهندس واجهات أمامية أول في الهند، يبني واجهات React وNext.js وTypeScript ولوحات بيانات SaaS وأنظمة تصميم متاحة وسهلة الصيانة.',
   'seo.workDescription':
     'دراسات حالة لسوبرابهات كومار حول لوحات بيانات SaaS وأنظمة التصميم وأداء React وإمكانية الوصول والتوطين واختبارات المتصفح وتطوير واجهات قابلة للصيانة.',
   'seo.blogDescription':

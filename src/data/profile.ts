@@ -235,6 +235,21 @@ export const profileAlternateNames = [
 ];
 
 /**
+ * Other names for the role in the Person schema's Occupation. Each one is a
+ * title held (src/data/experience.ts) or the stack used in it (React and
+ * Next.js at Topsoe and MobileCoderz). English role names, as recruiters
+ * search for them, in every locale. No ranking words such as "best".
+ */
+export const profileOccupationNames = [
+  'Senior Frontend Developer',
+  'Frontend Engineer',
+  'Frontend Developer',
+  'React Developer',
+  'React Engineer',
+  'Next.js Developer',
+] as const;
+
+/**
  * Day the About page content last changed (YYYY-MM-DD, India time). Feeds the
  * ProfilePage `dateModified`. Update it when the About page changes; never
  * derive it from the build, which would claim a change on every deploy.
