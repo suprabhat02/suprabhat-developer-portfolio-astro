@@ -467,7 +467,7 @@ test('production SEO signals and internal links are crawlable', async ({
   await page.goto('/');
 
   await expect(page).toHaveTitle(
-    'Suprabhat Kumar | Frontend Engineer, React & TypeScript',
+    'Suprabhat Kumar | Frontend Engineer, React & Next.js',
   );
 
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(

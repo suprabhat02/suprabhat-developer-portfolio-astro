@@ -2,6 +2,8 @@
 
 Suprabhat Kumar, also known as Shubh, is a Senior Front-End Engineer and web designer based in Noida, Uttar Pradesh, India. He uses he/him pronouns and has more than six years of experience building SaaS portals, enterprise dashboards, design systems, accessible interfaces, and static websites.
 
+Role names used for the same work: Senior Frontend Developer (his title at MobileCoderz), Frontend Engineer, Frontend Developer, React Developer, React Engineer, and Next.js Developer. He currently builds a Next.js 16 and React 19 self-service portal at Topsoe.
+
 He helps product teams investigate frontend performance, review React and TypeScript architecture, build data-heavy SaaS dashboards, engineer design systems, audit accessibility against WCAG 2.2 AA criteria, and design and develop complete websites. His work emphasizes maintainable component and state boundaries, resilient data states, keyboard and assistive-technology access, browser testing, and measured performance.
 
 ## Current role and career
