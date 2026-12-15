@@ -43,7 +43,7 @@ function getChangedPaths() {
 
   const diff = execFileSync(
     'git',
-    ['diff', '--name-status', '--find-renames=false', before, current],
+    ['diff', '--name-status', '--no-renames', before, current],
     { encoding: 'utf8' },
   );
 
