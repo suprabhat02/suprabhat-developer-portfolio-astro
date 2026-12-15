@@ -8,6 +8,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      indexnow_full:
+        description: Send every sitemap URL to IndexNow, not only changed pages
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,8 +25,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    outputs:
-      indexnow_changed: ${{ steps.search-facing-diff.outputs.changed }}
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -30,22 +34,6 @@ jobs:
         with:
           # Full history: sitemap lastmod for static pages comes from git log.
           fetch-depth: 0
-
-      - name: Detect changes that affect indexed pages
-        id: search-facing-diff
-        if: github.event_name == 'push'
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-          CURRENT_SHA: ${{ github.sha }}
-        shell: bash
-        run: |
-          if [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA" | grep -Eq '^(src/content/|src/data/|src/pages/|src/components/|src/layouts/|src/i18n/|src/config/site\.ts$|astro\.config\.mjs$|public/robots\.txt$|public/indexnow-key\.txt$)'; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Keep agent instruction files identical
         run: cmp CLAUDE.md AGENTS.md && cmp CLAUDE.md .github/copilot-instructions.md
@@ -65,11 +53,18 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Run unit tests
+        run: npm run test:unit
+
       # Built once here; the tests check this build and deploy ships it.
       - name: Build static site
         run: npm run build
         env:
           PUBLIC_WEB3FORMS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_KEY }}
+
+      # Fails the build if the sitemap IndexNow reads after deploy is unusable.
+      - name: Check the sitemap and key that IndexNow will read
+        run: npm run indexnow:check
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
@@ -95,29 +90,41 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Check out source for IndexNow notification
-        if: needs.verify.outputs.indexnow_changed == 'true'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Runs only after a successful deploy, so an IndexNow outage can never block
+  # or roll back the site. It has no continue-on-error: a failed submission
+  # turns the run red with an error annotation and a job summary, and the next
+  # deploy compares against the last fully green run, so missed pages are
+  # sent again.
+  indexnow:
+    needs: deploy
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Node.js for IndexNow notification
-        if: needs.verify.outputs.indexnow_changed == 'true'
+      - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-
       - name: Notify participating search engines through IndexNow
-        if: needs.verify.outputs.indexnow_changed == 'true'
-        continue-on-error: true
         env:
-          BEFORE_SHA: ${{ github.event.before }}
           CURRENT_SHA: ${{ github.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+          INDEXNOW_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.indexnow_full && 'true' || 'false' }}
         run: node scripts/submit-indexnow.mjs

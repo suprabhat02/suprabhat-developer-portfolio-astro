@@ -20,11 +20,15 @@ export default defineConfig(
     files: ['scripts/**/*.mjs'],
     languageOptions: {
       globals: {
+        AbortSignal: 'readonly',
         Buffer: 'readonly',
+        Response: 'readonly',
         URL: 'readonly',
         console: 'readonly',
         fetch: 'readonly',
         process: 'readonly',
+        clearTimeout: 'readonly',
+        setTimeout: 'readonly',
       },
     },
   },

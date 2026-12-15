@@ -12,6 +12,8 @@
     "format:check": "prettier --check .",
     "generate:og": "node scripts/generate-og.mjs",
     "test:e2e": "playwright test",
+    "test:unit": "node --test \"scripts/**/*.test.mjs\"",
+    "indexnow:check": "node scripts/submit-indexnow.mjs --check-build",
     "audit:lighthouse": "node scripts/audit-lighthouse.mjs"
   },
   "dependencies": {

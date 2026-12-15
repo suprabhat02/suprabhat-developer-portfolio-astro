@@ -27,6 +27,18 @@ There is no server configuration in the repository. GitHub Pages serves
    repository secret named `PUBLIC_WEB3FORMS_KEY`. Never commit or paste its
    value into chat.
 
+## Search engine notification (IndexNow)
+
+After the deploy job succeeds, the `indexnow` job runs
+`scripts/submit-indexnow.mjs`. It sends changed pages to Bing and other
+IndexNow engines and never blocks the deploy. If it fails, the workflow run is
+red: open the run, read the **IndexNow** error annotation and job summary, fix
+the cause, then re-run the failed job or push again. The next run compares
+against the last fully green run, so pages missed by a failed run are sent
+again. To resend everything, use **Run workflow** with **Send every sitemap URL
+to IndexNow** ticked. Local checks: `npm run test:unit`, and
+`npm run indexnow:check` after `npm run build`.
+
 ## Contact delivery
 
 Create or open the form at `web3forms.com` using
