@@ -101,7 +101,7 @@ if (!blogOnly) {
   const sitemapIndex = await fetchText(sitemapIndexUrl);
   const childSitemaps = [
     ...sitemapIndex.matchAll(
-      /<sitemap\b[^>]*>\s*<loc>([\s\S]*?)<\/loc>\s*<\/sitemap>/g,
+      /<sitemap\b[^>]*>[\s\S]*?<loc>([\s\S]*?)<\/loc>[\s\S]*?<\/sitemap>/g,
     ),
   ].map(([, loc]) => decodeXml(loc.trim()));
   const sitemapUrls = childSitemaps.length ? childSitemaps : [sitemapIndexUrl];
