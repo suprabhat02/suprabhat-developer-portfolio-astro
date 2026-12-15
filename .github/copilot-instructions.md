@@ -128,6 +128,9 @@ tests/*.spec.ts                    Playwright + axe-core e2e suite: seo, a11y,
                                     i18n, blog and ui specs
 tests/helpers.ts                   shared test helpers (axe with target-size)
 .github/workflows/deploy-pages.yml CI: on push to main → build → GitHub Pages
+                                    → IndexNow job (fails red, never blocks deploy)
+scripts/submit-indexnow.mjs        IndexNow submitter; core logic in
+                                    scripts/lib/indexnow.mjs (+ .test.mjs)
 ```
 
 Don't assume a file exists at a "logical" path — this list can go stale;
@@ -146,6 +149,8 @@ npm run format        # prettier --write .
 npm run format:check  # prettier --check .
 npm run generate:og   # scripts/generate-og.mjs (OG image generation)
 npm run test:e2e      # playwright test (includes axe-core a11y scans)
+npm run test:unit     # node --test for scripts/**/*.test.mjs (IndexNow logic)
+npm run indexnow:check # offline check of dist/ sitemap + key (run after build)
 ```
 
 Before saying a task is done, run at minimum `npm run build` and
