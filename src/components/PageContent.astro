@@ -12,6 +12,11 @@ import Meteors from './fx/Meteors.astro';
 import OpenSourceSpotlight from './OpenSourceSpotlight.astro';
 import ExperienceTimeline from './ExperienceTimeline.astro';
 import { getServices } from '../data/services';
+import {
+  getNextjsEvidence,
+  getNextjsServices,
+  nextjsPage,
+} from '../data/nextjsDevelopment';
 import { getSkills } from '../data/skills';
 import { getSkillLogos, getToolGroups } from '../data/tools';
 import { getCaseStudies } from '../data/caseStudies';
@@ -38,6 +43,8 @@ const profile = getProfile(locale);
 const linkedin = profile.social.find((item) => item.label === 'LinkedIn');
 const recommendations = getRecommendations(locale);
 const services = getServices(locale);
+const nextjsEvidence = getNextjsEvidence();
+const nextjsServices = getNextjsServices(locale);
 const { skillsLead, skillGroups } = getSkills(locale);
 const internalWorkNotice = getInternalWorkNotice(locale);
 const work = getWork(locale);
@@ -476,7 +483,104 @@ const notFoundLinks = [
             </article>
           ))}
         </div>
+        <aside class="ip-note">
+          <span class="ip-note-icon">
+            <Icon name="code" size={18} />
+          </span>
+          <div>
+            <strong>{tx('page.nextjs.servicesNoteTitle')}</strong>
+            <p>{tx('page.nextjs.servicesNoteBody')}</p>
+            <a class="text-link" href={href(`/${nextjsPage}/`)}>
+              {tx('page.nextjs.servicesNoteLink')}
+            </a>
+          </div>
+        </aside>
         <PageOutro {locale} related={['work', 'skills', 'about']} />
+      </div>
+    </section>
+  )
+}
+{
+  page === nextjsPage && (
+    <section class="page section ip">
+      <div class="wrap ip-stack">
+        <PageHero
+          {locale}
+          eyebrow={tx('page.nextjs.eyebrow')}
+          title={tx('page.nextjs.title')}
+          lead={tx('page.nextjs.lead')}
+        />
+        <section class="ip-section" aria-labelledby="nextjs-work-title">
+          <div class="ip-section-head">
+            <h2 id="nextjs-work-title">{tx('page.nextjs.workTitle')}</h2>
+            <p>{tx('page.nextjs.workLead')}</p>
+          </div>
+          <div class="grid three">
+            {nextjsEvidence.map((item, index) => (
+              <article
+                class="work-tile fx-glow fx-card-gradient fx-reveal-scale"
+                data-glow
+              >
+                <span class="card-index" aria-hidden="true">
+                  {pad(index + 1)}
+                </span>
+                <h3>
+                  <a href={href(item.path)}>{tx(item.title)}</a>
+                </h3>
+                <p>{tx(item.body)}</p>
+                <span class="ip-more" aria-hidden="true">
+                  {tx(item.linkLabel)}
+                  <Icon name="arrow-up-right" size={16} />
+                </span>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section class="ip-section" aria-labelledby="nextjs-services-title">
+          <div class="ip-section-head">
+            <h2 id="nextjs-services-title">
+              {tx('page.nextjs.servicesTitle')}
+            </h2>
+            <p>{tx('page.nextjs.servicesLead')}</p>
+          </div>
+          <div class="grid two">
+            {nextjsServices.map((service, index) => (
+              <article
+                class="work-tile fx-glow fx-card-gradient fx-reveal-scale"
+                data-glow
+              >
+                <span class="card-index" aria-hidden="true">
+                  {pad(index + 1)}
+                </span>
+                <h3>
+                  <a href={href(`/services/#${service.id}`)}>{service.name}</a>
+                </h3>
+                <p>{service.description}</p>
+                {service.duration && (
+                  <p>
+                    <strong>{tx('service.duration')}:</strong>{' '}
+                    {service.duration}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+        <section class="ip-section" aria-labelledby="nextjs-start-title">
+          <div class="ip-section-head">
+            <h2 id="nextjs-start-title">{tx('page.nextjs.startTitle')}</h2>
+            <p>{tx('page.nextjs.startLead')}</p>
+          </div>
+          <ul class="ip-terms">
+            {contactTerms.map((id) => (
+              <li>
+                <Icon name="check" size={16} />
+                <span>{tx(`page.contact.${id}`)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <PageOutro {locale} related={['work', 'experience', 'skills']} />
       </div>
     </section>
   )

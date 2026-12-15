@@ -121,6 +121,11 @@ const pageSources = {
     'src/data/recommendations.ts',
   ],
   '/services/': (locale) => [...sectionSources(locale), 'src/data/services.ts'],
+  '/hire-nextjs-developer/': (locale) => [
+    ...sectionSources(locale),
+    'src/data/services.ts',
+    'src/data/nextjsDevelopment.ts',
+  ],
   '/faq/': (locale) => [
     ...sectionSources(locale),
     'src/data/faqs.ts',

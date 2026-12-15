@@ -87,6 +87,7 @@ Based in India, Suprabhat has delivered with distributed teams in Denmark and Ch
   - [Frontend quality system](https://suprabhat-dev.com/work/frontend-quality-system/): typed content, accessibility checks, crawlable routes, responsive layout validation, and static build confidence.
   - [react-smart-copy](https://suprabhat-dev.com/work/react-smart-copy/), [react-inp-chunker](https://suprabhat-dev.com/work/react-inp-chunker/) and [CSS Specificity Wars](https://suprabhat-dev.com/work/css-specificity-wars/): the open-source case studies listed above.
 - [Services](https://suprabhat-dev.com/services/): Service fit, deliverables, exclusions, and working durations.
+- [Hire a Next.js developer](https://suprabhat-dev.com/hire-nextjs-developer/): Next.js and React work behind the offer (a Next.js 16 and React 19 portal at Topsoe, react-smart-copy, React and Next.js delivery at MobileCoderz) and the services that fit a Next.js app.
 - [Blog](https://suprabhat-dev.com/blog/): Practical frontend engineering articles.
   - [React INP Benchmark: Chunking vs startTransition vs scheduler.yield](https://suprabhat-dev.com/blog/react-inp-benchmark/)
   - [Accessibility in React: What Most Developers Skip](https://suprabhat-dev.com/blog/accessibility-in-react-what-developers-skip/)

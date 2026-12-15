@@ -78,6 +78,7 @@ const en = {
   'nav.faq': 'FAQ',
   'nav.accessibility': 'Accessibility',
   'nav.privacy': 'Privacy',
+  'nav.hire-nextjs-developer': 'Next.js development',
   'nav.breadcrumb': 'Breadcrumb',
   'page.related': 'Keep exploring',
   'home.about': 'About me',
@@ -260,6 +261,35 @@ const en = {
   'worldMap.newZealand': 'New Zealand',
   'page.services.lead':
     'Focused engagements to improve a React product, data-heavy interface, design system, or public website.',
+  'page.nextjs.eyebrow': 'Next.js development',
+  'page.nextjs.title': 'Hire a Next.js developer for your React product',
+  'page.nextjs.lead':
+    'I build and review Next.js and React applications in TypeScript, and take remote contract work from Noida, India. My current Next.js work is a Next.js 16 and React 19 self-service portal at Topsoe.',
+  'page.nextjs.workTitle': 'Next.js work behind this page',
+  'page.nextjs.workLead':
+    'Three places where Next.js was part of the job. Each card links to the page with the details.',
+  'page.nextjs.topsoe.title': 'Self-service portal at Topsoe',
+  'page.nextjs.topsoe.body':
+    'A Next.js 16 and React 19 portal, with TanStack Query and openapi-fetch for typed server data and Azure DevOps CI/CD for delivery.',
+  'page.nextjs.topsoe.link': 'Topsoe role',
+  'page.nextjs.smartCopy.title': 'react-smart-copy in the App Router',
+  'page.nextjs.smartCopy.body':
+    'My open-source clipboard package ships its React entry with "use client" and never reads window during render, so the server and first client render match in Next.js.',
+  'page.nextjs.smartCopy.link': 'react-smart-copy case study',
+  'page.nextjs.mobilecoderz.title': 'React and Next.js at MobileCoderz',
+  'page.nextjs.mobilecoderz.body':
+    'As a senior frontend developer, I delivered React and Next.js interfaces, led frontend architecture reviews and mentored junior developers.',
+  'page.nextjs.mobilecoderz.link': 'MobileCoderz roles',
+  'page.nextjs.servicesTitle': 'Ways to work together on a Next.js app',
+  'page.nextjs.servicesLead':
+    'The same engagements as on the services page, picked for Next.js codebases.',
+  'page.nextjs.startTitle': 'How a project starts',
+  'page.nextjs.startLead':
+    'Send the goal, the current stack and a rough timeline through the contact form.',
+  'page.nextjs.servicesNoteTitle': 'Building with Next.js?',
+  'page.nextjs.servicesNoteBody':
+    'See the Next.js work I have shipped and which of these engagements fit a Next.js codebase.',
+  'page.nextjs.servicesNoteLink': 'Next.js development',
   'service.fit': 'Best for',
   'service.deliverables': 'Deliverables',
   'service.exclusions': 'Not included',
@@ -469,6 +499,7 @@ const en = {
   'schema.serviceDescription':
     'Frontend performance audits, React and TypeScript architecture reviews, SaaS dashboard development, design systems, accessibility audits, and website delivery.',
   'schema.worldwide': 'Worldwide',
+  'schema.nextjsServiceName': 'Suprabhat Kumar — Next.js development',
 } as const satisfies Record<string, string>;
 
 export type MessageKey = keyof typeof en;
@@ -550,6 +581,7 @@ const es: Translations = {
   'nav.faq': 'Preguntas frecuentes',
   'nav.accessibility': 'Accesibilidad',
   'nav.privacy': 'Privacidad',
+  'nav.hire-nextjs-developer': 'Desarrollo con Next.js',
   'nav.breadcrumb': 'Ruta de navegación',
   'page.related': 'Sigue explorando',
   'home.about': 'Sobre mí',
@@ -771,6 +803,36 @@ const es: Translations = {
   'worldMap.newZealand': 'Nueva Zelanda',
   'page.services.lead':
     'Colaboraciones concretas para mejorar un producto React, una interfaz con muchos datos, un sistema de diseño o un sitio web público.',
+  'page.nextjs.eyebrow': 'Desarrollo con Next.js',
+  'page.nextjs.title':
+    'Contrata a un desarrollador Next.js para tu producto React',
+  'page.nextjs.lead':
+    'Desarrollo y reviso aplicaciones Next.js y React con TypeScript, y acepto contratos remotos desde Noida, India. Mi trabajo actual con Next.js es un portal de autoservicio con Next.js 16 y React 19 en Topsoe.',
+  'page.nextjs.workTitle': 'El trabajo con Next.js que respalda esta página',
+  'page.nextjs.workLead':
+    'Tres lugares donde Next.js formó parte del trabajo. Cada tarjeta enlaza a la página con los detalles.',
+  'page.nextjs.topsoe.title': 'Portal de autoservicio en Topsoe',
+  'page.nextjs.topsoe.body':
+    'Un portal con Next.js 16 y React 19, con TanStack Query y openapi-fetch para datos del servidor tipados y CI/CD en Azure DevOps para la entrega.',
+  'page.nextjs.topsoe.link': 'Puesto en Topsoe',
+  'page.nextjs.smartCopy.title': 'react-smart-copy en el App Router',
+  'page.nextjs.smartCopy.body':
+    'Mi paquete de portapapeles de código abierto incluye "use client" en su entrada de React y nunca accede a window durante el render, así que el servidor y el primer render del cliente coinciden en Next.js.',
+  'page.nextjs.smartCopy.link': 'Caso de estudio de react-smart-copy',
+  'page.nextjs.mobilecoderz.title': 'React y Next.js en MobileCoderz',
+  'page.nextjs.mobilecoderz.body':
+    'Como desarrollador frontend sénior, entregué interfaces con React y Next.js, dirigí revisiones de arquitectura frontend y fui mentor de desarrolladores júnior.',
+  'page.nextjs.mobilecoderz.link': 'Puestos en MobileCoderz',
+  'page.nextjs.servicesTitle': 'Formas de colaborar en una aplicación Next.js',
+  'page.nextjs.servicesLead':
+    'Los mismos servicios de la página de servicios, elegidos para proyectos con Next.js.',
+  'page.nextjs.startTitle': 'Cómo empieza un proyecto',
+  'page.nextjs.startLead':
+    'Envía el objetivo, el stack actual y un plazo aproximado mediante el formulario de contacto.',
+  'page.nextjs.servicesNoteTitle': '¿Trabajas con Next.js?',
+  'page.nextjs.servicesNoteBody':
+    'Mira el trabajo con Next.js que he entregado y qué servicios encajan en un proyecto con Next.js.',
+  'page.nextjs.servicesNoteLink': 'Desarrollo con Next.js',
   'service.fit': 'Ideal para',
   'service.deliverables': 'Entregables',
   'service.exclusions': 'No incluye',
@@ -995,6 +1057,7 @@ const es: Translations = {
   'schema.serviceDescription':
     'Desarrollo frontend SaaS, ingeniería de UI para paneles, optimización de rendimiento, sistemas de diseño, implementación React/Next.js, integración backend FastAPI y UI centrada en accesibilidad.',
   'schema.worldwide': 'Todo el mundo',
+  'schema.nextjsServiceName': 'Suprabhat Kumar — desarrollo con Next.js',
 };
 
 const ar: Translations = {
@@ -1075,6 +1138,7 @@ const ar: Translations = {
   'nav.faq': 'الأسئلة الشائعة',
   'nav.accessibility': 'إمكانية الوصول',
   'nav.privacy': 'الخصوصية',
+  'nav.hire-nextjs-developer': 'تطوير Next.js',
   'nav.breadcrumb': 'مسار التنقل',
   'page.related': 'تابع الاستكشاف',
   'home.about': 'نبذة عني',
@@ -1283,6 +1347,35 @@ const ar: Translations = {
   'worldMap.newZealand': 'نيوزيلندا',
   'page.services.lead':
     'خدمات مركزة لتحسين منتج React أو واجهة كثيفة البيانات أو نظام تصميم أو موقع ويب عام.',
+  'page.nextjs.eyebrow': 'تطوير Next.js',
+  'page.nextjs.title': 'وظّف مطوّر Next.js لمنتجك المبني على React',
+  'page.nextjs.lead':
+    'أبني تطبيقات Next.js وReact بلغة TypeScript وأراجعها، وأقبل العمل التعاقدي عن بُعد من نويدا في الهند. عملي الحالي مع Next.js هو بوابة خدمة ذاتية مبنية باستخدام Next.js 16 وReact 19 في Topsoe.',
+  'page.nextjs.workTitle': 'أعمال Next.js التي تستند إليها هذه الصفحة',
+  'page.nextjs.workLead':
+    'ثلاثة مواضع كان فيها Next.js جزءًا من العمل. كل بطاقة ترتبط بالصفحة التي تحوي التفاصيل.',
+  'page.nextjs.topsoe.title': 'بوابة الخدمة الذاتية في Topsoe',
+  'page.nextjs.topsoe.body':
+    'بوابة مبنية باستخدام Next.js 16 وReact 19، مع TanStack Query وopenapi-fetch لبيانات الخادم محددة الأنواع، وAzure DevOps CI/CD للتسليم.',
+  'page.nextjs.topsoe.link': 'الدور في Topsoe',
+  'page.nextjs.smartCopy.title': 'react-smart-copy في App Router',
+  'page.nextjs.smartCopy.body':
+    'تأتي نقطة دخول React في حزمة الحافظة مفتوحة المصدر التي أطوّرها مع "use client" ولا تصل إلى window أثناء العرض، فيتطابق عرض الخادم وأول عرض للعميل في Next.js.',
+  'page.nextjs.smartCopy.link': 'دراسة حالة react-smart-copy',
+  'page.nextjs.mobilecoderz.title': 'React وNext.js في MobileCoderz',
+  'page.nextjs.mobilecoderz.body':
+    'بصفتي مطوّر واجهات أمامية أول، سلّمت واجهات React وNext.js، وقدت مراجعات معمارية الواجهات الأمامية، ووجّهت المطورين المبتدئين.',
+  'page.nextjs.mobilecoderz.link': 'الأدوار في MobileCoderz',
+  'page.nextjs.servicesTitle': 'طرق التعاون في تطبيق Next.js',
+  'page.nextjs.servicesLead':
+    'الخدمات نفسها الموجودة في صفحة الخدمات، مختارة لمشاريع Next.js.',
+  'page.nextjs.startTitle': 'كيف يبدأ المشروع',
+  'page.nextjs.startLead':
+    'أرسل الهدف والتقنيات الحالية وجدولًا زمنيًا تقريبيًا عبر نموذج التواصل.',
+  'page.nextjs.servicesNoteTitle': 'هل تعمل باستخدام Next.js؟',
+  'page.nextjs.servicesNoteBody':
+    'اطّلع على أعمال Next.js التي سلّمتها وعلى الخدمات التي تناسب مشروع Next.js.',
+  'page.nextjs.servicesNoteLink': 'تطوير Next.js',
   'service.fit': 'مناسب لـ',
   'service.deliverables': 'المخرجات',
   'service.exclusions': 'غير مشمول',
@@ -1495,6 +1588,7 @@ const ar: Translations = {
   'schema.serviceDescription':
     'تطوير واجهات SaaS، وهندسة واجهات لوحات البيانات، وتحسين الأداء، وأنظمة التصميم، وتنفيذ React/Next.js، وتكامل FastAPI، وواجهات تركّز على إمكانية الوصول.',
   'schema.worldwide': 'عالميًا',
+  'schema.nextjsServiceName': 'Suprabhat Kumar - تطوير Next.js',
 };
 
 const translations: Record<Exclude<Locale, 'en'>, Translations> = { es, ar };
