@@ -23,6 +23,7 @@ export type NavKey =
   | 'recommendations'
   | 'faq'
   | 'services'
+  | 'hire-nextjs-developer'
   | 'accessibility'
   | 'privacy';
 
@@ -53,6 +54,7 @@ export const moreNav: readonly NavItem[] = [
   labNav,
   { key: 'tools', href: '/tools/', legacyHash: '#tools' },
   { key: 'services', href: '/services/' },
+  { key: 'hire-nextjs-developer', href: '/hire-nextjs-developer/' },
   { key: 'faq', href: '/faq/', legacyHash: '#faq' },
 ] as const;
 
