@@ -11,6 +11,10 @@ import {
   sectionPages,
   type SectionPage,
 } from '../../data/pageSeo';
+import {
+  getNextjsServiceSchema,
+  nextjsPage,
+} from '../../data/nextjsDevelopment';
 import { SITE_URL, NOINDEX_PAGES } from '../../config/site';
 
 export function getStaticPaths() {
@@ -72,6 +76,7 @@ const schema = [
         },
       ]
     : []),
+  ...(page === nextjsPage ? [getNextjsServiceSchema(locale)] : []),
   ...(page === 'services'
     ? [
         {

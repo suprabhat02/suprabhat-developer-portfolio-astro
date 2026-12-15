@@ -10,6 +10,7 @@ export const sectionPages = [
   'work',
   'recommendations',
   'services',
+  'hire-nextjs-developer',
   'faq',
   'contact',
   'accessibility',
@@ -57,6 +58,11 @@ const englishMeta: Record<SectionPage, { title: string; description: string }> =
       title: 'Hire a React Developer | Frontend Services — Suprabhat Kumar',
       description: t('en', 'seo.servicesDescription'),
     },
+    'hire-nextjs-developer': {
+      title: 'Hire a Next.js Developer in India | Suprabhat Kumar',
+      description:
+        'Hire Suprabhat Kumar, a senior Next.js and React developer in India, for Next.js 16 and React 19 builds in TypeScript, audits and architecture reviews.',
+    },
     faq: {
       title: 'Frequently Asked Questions | Suprabhat Kumar',
       description: t('en', 'seo.faqDescription'),
@@ -102,10 +108,13 @@ const shortRoleTitles: Record<
   Partial<Record<SectionPage, string>>
 > = {
   es: {
+    'hire-nextjs-developer':
+      'Contratar desarrollador Next.js en India | Suprabhat Kumar',
     recommendations: 'Recomendaciones | Ingeniero Frontend — Suprabhat Kumar',
     faq: 'Preguntas frecuentes | Ingeniero Frontend — Suprabhat Kumar',
   },
   ar: {
+    'hire-nextjs-developer': 'وظّف مطوّر Next.js في الهند — Suprabhat Kumar',
     recommendations: 'التوصيات | مهندس واجهات أمامية أول — Suprabhat Kumar',
     faq: 'الأسئلة الشائعة | مهندس واجهات أمامية أول — Suprabhat Kumar',
   },
@@ -128,6 +137,8 @@ const localizedDescriptions: Record<
     recommendations:
       'Recomendaciones para Suprabhat Kumar de colegas de ingeniería de IA, control de calidad, plataforma, investigación UX, SEO y asuntos regulatorios.',
     services: t('es', 'seo.servicesDescription'),
+    'hire-nextjs-developer':
+      'Contrata a Suprabhat Kumar, desarrollador Next.js y React sénior en India, para proyectos con Next.js 16 y React 19 en TypeScript, auditorías y revisiones.',
     faq: t('es', 'seo.faqDescription'),
     contact:
       'Habla con Suprabhat Kumar sobre un panel React, una revisión de arquitectura, un sistema de diseño o una auditoría de rendimiento o accesibilidad.',
@@ -150,6 +161,8 @@ const localizedDescriptions: Record<
     recommendations:
       'توصيات لسوبرابهات كومار من زملاء في هندسة الذكاء الاصطناعي وضمان الجودة والمنصات وأبحاث تجربة المستخدم وSEO والشؤون التنظيمية.',
     services: t('ar', 'seo.servicesDescription'),
+    'hire-nextjs-developer':
+      'وظّف سوبرابهات كومار، مطوّر Next.js وReact أول في الهند، لبناء تطبيقات Next.js 16 وReact 19 بلغة TypeScript، ولتدقيقات الأداء والمراجعات المعمارية.',
     faq: t('ar', 'seo.faqDescription'),
     contact:
       'ناقش مع سوبرابهات كومار لوحة بيانات React أو مراجعة معمارية أو نظام تصميم أو تدقيقًا للأداء أو لإمكانية الوصول أو مشروع موقع ويب.',

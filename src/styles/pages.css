@@ -377,13 +377,13 @@
   gap: 0.25rem;
 }
 
-.ip .work-tile h2 a {
+.ip .work-tile :is(h2, h3) a {
   color: inherit;
   text-decoration: none;
 }
 
 /* The title link covers the whole card. */
-.ip .work-tile h2 a::after,
+.ip .work-tile :is(h2, h3) a::after,
 .ip-post h2 a::after {
   content: '';
   position: absolute;
@@ -391,7 +391,7 @@
   border-radius: inherit;
 }
 
-.ip .work-tile:has(h2 a:hover) h2 a,
+.ip .work-tile:has(:is(h2, h3) a:hover) :is(h2, h3) a,
 .ip-post:has(h2 a:hover) h2 a {
   text-decoration: underline;
   text-underline-offset: 4px;

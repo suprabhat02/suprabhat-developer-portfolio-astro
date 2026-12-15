@@ -362,6 +362,15 @@ Pending verification:
 - Weekly capacity, overlap windows, response time, discovery process, and the minimum project budget are published from owner confirmation.
 - Spanish and Arabic copy needs native editorial review before market-specific promotion.
 
+### `/hire-nextjs-developer`
+
+- Title: Hire a Next.js Developer in India | Suprabhat Kumar
+- Description: Hire Suprabhat Kumar, a senior Next.js and React developer in India, for Next.js 16 and React 19 builds in TypeScript, audits and architecture reviews.
+- Primary keyword: hire next js developer
+- Secondary keywords: next js developer India; hire nextjs developer; React and Next.js developer
+- Entities: Next.js; React; TypeScript; Topsoe; Noida; India
+- Evidence on the page comes only from `src/data/experience.ts`, `src/data/work.ts` and `src/data/services.ts`. Services stay on `/services/`; this page links to them instead of repeating them, so the two pages do not compete.
+
 ## AI crawler package
 
 The public `llms.txt` identifies Suprabhat Kumar and Shubh, location, current role, career timeline, global collaboration, approved services and durations, technology groups, primary URLs, contact details, timezone, and contract availability. It also explains confidentiality and localization limits. `robots.txt` and the sitemap remain the authoritative crawl-control and URL-discovery files.
@@ -377,5 +386,15 @@ US English search data, keyword difficulty 0–100. Each page has one primary ta
 | `/work/react-smart-copy/`            | react copy to clipboard    | 260    | 10  |
 | `/work/react-inp-chunker/`           | interaction to next paint  | 140    | 32  |
 | `lab.suprabhat-dev.com/specificity/` | css specificity calculator | 210    | 38  |
+
+## Role keywords (measured 15 Dec 2026)
+
+India search data, desktop results. Head terms such as "frontend developer" (8,100 a month), "react developer" (1,900, KD 73) and "frontend engineer" (720) return job boards, course sites and the official React docs, so a personal site is not expected to rank for them. "Best frontend developer" and "best react developer" have about 10 searches a month, and the site does not claim to be the best.
+
+| Page                      | Primary keyword        | Volume | KD  |
+| ------------------------- | ---------------------- | ------ | --- |
+| `/hire-nextjs-developer/` | hire next js developer | 210    | 0   |
+
+Results for "hire next js developer" are agency and marketplace pages, with no personal developer page in the top ten.
 
 Broad terms such as "digital marketing" or "website performance optimization" (KD 78) are out of scope: they do not match the site's entity and cannot be won by a personal site.
