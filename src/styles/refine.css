@@ -1,0 +1,362 @@
+/*
+ * Nocturne, edited: a visual refinement layer (prototype).
+ *
+ * The same tokens, font, components, markup and copy. Only presentation
+ * changes, and only through role tokens from tokens.css and the shape tokens
+ * in global.css. Logical properties throughout, so Arabic mirrors.
+ *
+ * What it does, in order of the page:
+ *   1. Section heads read as chapters of one document: a hairline rule with
+ *      the label at the start and the section number as a folio at the end,
+ *      a smaller title, and the lead set beside the title on wide screens.
+ *   2. One ground. No alternating section bands, no decorative radial glows,
+ *      no aurora streaks behind the hero.
+ *   3. Cards are kept for the work itself (open-source spotlight, case
+ *      studies, services, experience, contact form). Everything else is
+ *      ruled columns on the page ground.
+ *   4. No corner-bracket frames and no drop shadows on cards; a single
+ *      1px hairline is the card boundary.
+ *   5. Hero facts become a ruled ledger, the portrait a plain figure.
+ *   6. Case studies read as an article: sections on the page ground,
+ *      separated by rules, not a stack of panels.
+ */
+
+/* ── 1. Section heads ─────────────────────────────────────────────── */
+
+.homepage-shell .section-head {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  row-gap: 1.25rem;
+  align-items: end;
+  max-width: none;
+  margin-block-end: clamp(2.5rem, 5vw, 4rem);
+}
+
+.homepage-shell .section-head > .s-eyebrow {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid var(--border-strong);
+  color: var(--text-2);
+  font-size: 0.8rem;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.homepage-shell .s-eyebrow .s-index {
+  order: 2;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.homepage-shell .s-title {
+  max-width: 20ch;
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.homepage-shell .s-lead {
+  max-width: 48ch;
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.homepage-shell .section-head > :not(.s-eyebrow, .s-title, .s-lead) {
+  grid-column: 1 / -1;
+}
+
+/* A head with its own action keeps the action on the title's row. */
+.homepage-shell .section-head--split {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.homepage-shell .section-head--split > .s-lead {
+  grid-column: 1;
+}
+
+.homepage-shell .section-head--split > .section-head-cta {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.homepage-shell .section-head--center {
+  justify-items: start;
+  text-align: start;
+}
+
+/* Carousel heads keep one column: the controls sit at the inline end. */
+.homepage-shell .cx-head .section-head {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* FAQ uses the head parts inside its own column. */
+.homepage-shell .faq-intro .s-eyebrow {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid var(--border-strong);
+  color: var(--text-2);
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 900px) {
+  .homepage-shell .section-head,
+  .homepage-shell .section-head--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .homepage-shell .section-head--split > .section-head-cta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* ── 2. One ground ────────────────────────────────────────────────── */
+
+.homepage-shell .section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.homepage-shell .section-alt {
+  background: none;
+  border-block: 0;
+}
+
+.homepage-shell .section-glow::after,
+.homepage-shell .hero .fx-backdrop,
+.homepage-shell .cta-glow-l,
+.homepage-shell .cta-glow-r,
+.homepage-shell .cta-band .fx-lamp,
+.homepage-shell .fx-meteors {
+  display: none;
+}
+
+.homepage-shell .cta-band {
+  background: none;
+  border-block: 1px solid var(--border);
+}
+
+/* ── 3. Ruled columns instead of cards ────────────────────────────── */
+
+.homepage-shell
+  :is(
+    .article-card,
+    .trait-card,
+    .expertise-card
+  ).fx-card-gradient.fx-card-gradient,
+.homepage-shell .stat-item.fx-card-gradient.fx-card-gradient {
+  padding: 1.25rem 0 0;
+  border: 0;
+  border-block-start: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.homepage-shell
+  :is(
+    .article-card,
+    .trait-card,
+    .expertise-card,
+    .stat-item
+  ).fx-card-gradient.fx-card-gradient::before,
+.homepage-shell
+  :is(.article-card, .trait-card, .expertise-card, .stat-item).fx-glow::after {
+  display: none;
+}
+
+.homepage-shell .article-card > :not(.lv-scene) {
+  margin-inline: 0;
+}
+
+/* Hovering a ruled column lights its rule, the only state change. */
+@media (hover: hover) {
+  .homepage-shell
+    :is(.article-card, .trait-card, .expertise-card).fx-card-gradient:hover {
+    border-block-start-color: var(--accent-fill);
+  }
+}
+
+.homepage-shell
+  :is(
+    .article-card,
+    .trait-card,
+    .expertise-card
+  ).fx-card-gradient:focus-within {
+  border-block-start-color: var(--accent-fill);
+}
+
+/* Stats: one ledger line, numbers aligned, no boxes. */
+.homepage-shell .stats-grid {
+  gap: 0 clamp(1rem, 3vw, 2.5rem);
+}
+
+.homepage-shell .stat-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 4. Cards that stay: one hairline, no brackets, no shadow ─────── */
+
+.homepage-shell .fx-card-gradient.fx-card-gradient {
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  background: var(--bg-card);
+}
+
+.homepage-shell .fx-card-gradient.fx-card-gradient::before {
+  inset: -1px;
+  border-width: 1px;
+  border-color: transparent;
+  mask: none;
+}
+
+.homepage-shell
+  .fx-card-gradient.fx-card-gradient:is(:focus-within, [data-active])::before {
+  border-color: var(--accent-fill);
+}
+
+@media (hover: hover) {
+  .homepage-shell .fx-card-gradient.fx-card-gradient:hover::before {
+    border-color: var(--accent-border);
+  }
+}
+
+.homepage-shell .rec-card,
+.homepage-shell .c-link,
+.homepage-shell .contact-aside {
+  border-width: 1px;
+  box-shadow: none;
+}
+
+.homepage-shell .contact-aside::before,
+.homepage-shell .contact-aside .fx-backdrop {
+  display: none;
+}
+
+/* ── 5. Hero ──────────────────────────────────────────────────────── */
+
+.homepage-shell .hero-eyebrow-text {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.homepage-shell .hero-recruiter-list {
+  gap: 0;
+  border-block: 1px solid var(--border-strong);
+}
+
+.homepage-shell .hero-recruiter-list div {
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.homepage-shell .hero-recruiter-list div + div {
+  border-inline-start: 1px solid var(--border);
+}
+
+.homepage-shell .hero-recruiter-list div:first-child {
+  padding-inline-start: 0;
+}
+
+.homepage-shell .hero-recruiter-list dt {
+  color: var(--text-3);
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.homepage-shell .hero-stack-list li {
+  background: none;
+}
+
+.homepage-shell .hero-portrait-frame {
+  padding: 0;
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.homepage-shell .hero-portrait-frame.fx-moving-border::before,
+.homepage-shell .hero-portrait-frame.fx-moving-border::after,
+.homepage-shell .hero-orbit {
+  display: none;
+}
+
+.homepage-shell .hero-portrait-cap {
+  position: static;
+  max-width: none;
+  margin-block-start: 0.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+@media (max-width: 720px) {
+  .homepage-shell .hero-recruiter-list div + div {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .homepage-shell .hero-recruiter-list div {
+    padding-inline: 0;
+  }
+}
+
+/* ── 6. Case study: an article, not a stack of panels ─────────────── */
+
+.case-study.page.section .case-study-body section,
+.case-study.page.section .case-study-panel {
+  padding-inline: 0;
+  border: 0;
+  border-block-start: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.case-study.page :is(.case-study-note, .case-study-toc, .case-study-meta div) {
+  border-width: 1px;
+  border-color: var(--border-strong);
+  background: none;
+  box-shadow: none;
+}
+
+.case-study.page .case-study-proof-card.fx-card-gradient.fx-card-gradient {
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  background: var(--bg-card);
+}
+
+.case-study.page
+  .case-study-proof-card.fx-card-gradient.fx-card-gradient::before {
+  display: none;
+}
+
+/* Keep the hairline grid behind the case-study title; drop its glow. */
+.page-backdrop :is(.fx-spotlight, .fx-aurora) {
+  display: none;
+}
+
+.case-study.page.section .case-study-body {
+  row-gap: clamp(2.5rem, 5vw, 3.5rem);
+}
