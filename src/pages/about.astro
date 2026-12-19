@@ -8,6 +8,7 @@ import AboutPage from '../components/AboutPage.astro';
 import { getSectionPageMeta, getSectionPageImage } from '../data/pageSeo';
 import { SITE_URL, NOINDEX_PAGES } from '../config/site';
 import { getProfile } from '../data/profile';
+import { t } from '../i18n/messages';
 
 const page = 'about';
 const { title, description } = getSectionPageMeta('en', page);
@@ -19,13 +20,13 @@ const schema = [
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Home',
+        name: t('en', 'nav.home'),
         item: `${SITE_URL}/`,
       },
       {
         '@type': 'ListItem',
         position: 2,
-        name: title,
+        name: t('en', `nav.${page}`),
         item: `${SITE_URL}/${page}/`,
       },
     ],

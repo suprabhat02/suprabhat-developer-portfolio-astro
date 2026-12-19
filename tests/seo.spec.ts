@@ -1429,3 +1429,47 @@ test('no image ships a bare alt attribute that crawlers read as missing', async 
     expect(bare, file).toEqual([]);
   }
 });
+
+test('section page breadcrumb schema matches the visible breadcrumb in every locale', async () => {
+  const dist = new URL('../dist/', import.meta.url);
+  const site = 'https://suprabhat-dev.com';
+  for (const locale of ['en', 'es', 'ar'] as const) {
+    const prefix = locale === 'en' ? '' : `/${locale}`;
+    for (const sectionPage of sectionPages) {
+      const route = `${prefix}/${sectionPage}/`;
+      const html = await readFile(
+        new URL(`.${route}index.html`, dist),
+        'utf-8',
+      );
+      const visible = html
+        .match(/class="ph-crumbs"[\s\S]*?aria-current="page">([^<]*)</)?.[1]
+        ?.trim();
+      const label = t(locale, `nav.${sectionPage}`);
+      expect(visible, route).toBe(label);
+
+      const graph = JSON.parse(
+        html.match(
+          /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+        )?.[1] ?? '{}',
+      ) as { '@graph'?: Record<string, unknown>[] };
+      const breadcrumb = (graph['@graph'] ?? []).find(
+        (node) => node['@type'] === 'BreadcrumbList',
+      );
+      expect(breadcrumb, route).toBeDefined();
+      expect(breadcrumb?.itemListElement, route).toEqual([
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: t(locale, 'nav.home'),
+          item: `${site}${prefix}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: label,
+          item: `${site}${route}`,
+        },
+      ]);
+    }
+  }
+});
