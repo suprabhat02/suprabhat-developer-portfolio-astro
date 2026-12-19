@@ -75,6 +75,8 @@ Valida los datos externos en el límite. TypeScript describe lo que la aplicaci�
 
 Representa los estados importantes de forma explícita. Una unión discriminada puede evitar combinaciones imposibles como mostrar datos cargados y un error fatal de carga a la vez.
 
+En dashboards y otras interfaces web en la nube, donde los datos llegan de varios servicios y las pantallas siguen abiertas durante horas, el artículo sobre [diseño de interfaces web en la nube](/es/blog/cloud-web-interface-design-best-practices/) profundiza en los límites de componentes, los estados de datos y los presupuestos de rendimiento.
+
 ## Haz que la accesibilidad forme parte de la aceptación del componente
 
 La accesibilidad debe probarse con el comportamiento del componente, no aplazarse a una auditoría final.

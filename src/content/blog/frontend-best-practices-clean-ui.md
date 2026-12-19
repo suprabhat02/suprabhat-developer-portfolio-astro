@@ -75,6 +75,8 @@ Validate external data at the boundary. TypeScript describes what the applicatio
 
 Represent important states explicitly. A discriminated union can prevent impossible combinations such as showing loaded data and a fatal loading error simultaneously.
 
+For dashboards and other cloud-based web interfaces, where data arrives from several services and screens stay open for hours, [cloud web interface design best practices](/blog/cloud-web-interface-design-best-practices/) covers component boundaries, data states and performance budgets in more depth.
+
 ## Make accessibility part of component acceptance
 
 Accessibility should be tested with the component behavior, not deferred to a final audit.
