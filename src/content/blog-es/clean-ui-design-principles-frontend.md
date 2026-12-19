@@ -3,6 +3,7 @@ title: 'Principios de UI limpia que todo ingeniero frontend debería conocer'
 seoTitle: 'Interfaz limpia: principios de diseño para frontend'
 description: 'Cómo lograr una interfaz limpia desde el código: escalas de espaciado, tokens de color OKLCH, presupuestos de movimiento y contraste medible.'
 pubDate: 2026-10-14
+updatedDate: 2026-12-19
 heroImage: /images/blog/clean-ui-design-principles-frontend-cover-1600x840.png
 tags: ['Diseño UI', 'Sistemas de diseño']
 draft: false
@@ -12,7 +13,9 @@ draft: false
 
 El argumento de diseño a favor de la contención se explica en [por qué una UI limpia y minimalista funciona en sitios profesionales](/es/blog/why-clean-minimal-ui-professional-website/). Este artículo trata la parte de implementación: cómo el espaciado, el color, el movimiento y el contraste se convierten en sistemas dentro del código, y cómo saber si una interfaz realmente se está volviendo más limpia.
 
-## Qué significa «limpio» en el código
+## ¿Qué significa una interfaz limpia?
+
+Una interfaz limpia es la que se construye con un conjunto pequeño de valores con nombre para el espaciado, el color y el movimiento, con todos sus estados diseñados y una calidad que se mide en lugar de juzgarse a ojo.
 
 Una interfaz parece desordenada cuando contiene muchos valores casi idénticos. Separaciones de 14 y 15 píxeles, tres grises ligeramente distintos, transiciones de 150, 180 y 200 milisegundos. Los usuarios rara vez identifican la causa, pero notan el resultado: la página se siente inestable y nada parece alinearse.
 
