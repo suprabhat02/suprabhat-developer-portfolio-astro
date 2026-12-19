@@ -1,8 +1,9 @@
 ---
 title: 'Clean UI Design Principles Every Frontend Engineer Should Know'
 seoTitle: 'Clean UI Design Principles for Frontend Engineers'
-description: 'Clean UI is an engineering property: spacing scales, OKLCH color tokens, motion budgets, and contrast ratios you can measure and enforce in code.'
+description: 'What clean UI means for frontend engineers: spacing scales, OKLCH color tokens, motion budgets and contrast you can measure and enforce in code.'
 pubDate: 2026-10-14
+updatedDate: 2026-12-19
 heroImage: /images/blog/clean-ui-design-principles-frontend-cover-1600x840.png
 tags: ['UI Design', 'Design Systems']
 draft: false
@@ -12,7 +13,9 @@ draft: false
 
 The design argument for restraint is covered in [why minimal UI improves clarity and conversion](/blog/why-clean-minimal-ui-professional-website/). This article covers the implementation side: how spacing, color, motion, and contrast become systems in code, and how to tell whether an interface is actually getting cleaner.
 
-## What "clean" actually means in code
+## What does clean UI mean?
+
+Clean UI means an interface built from a small set of named values for spacing, color and motion, with every state designed and its quality measured instead of judged by eye.
 
 An interface looks messy when it contains many almost-identical values. Gaps of 14 and 15 pixels, three slightly different grays, transitions of 150, 180, and 200 milliseconds. Users rarely identify the cause, but they notice the result: the page feels unsettled, and nothing seems to line up.
 
