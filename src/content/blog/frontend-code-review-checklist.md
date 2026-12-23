@@ -1,7 +1,8 @@
 ---
 title: 'Frontend Code Review Checklist for Safer Releases'
-description: 'Review frontend behavior, accessibility, responsive layouts, performance, and maintainability in a risk-first order before a production release.'
+description: 'A risk-first frontend code review checklist: behavior, accessibility, responsive layout, Core Web Vitals, React and TypeScript, and tests before release.'
 pubDate: 2026-08-27
+updatedDate: 2026-12-23
 heroImage: /images/blog/frontend-code-review-checklist-cover-1600x840.png
 tags: ['Code Review', 'Accessibility', 'Performance']
 draft: false
@@ -10,6 +11,16 @@ draft: false
 A front-end review should answer a larger question than "does the code compile?" It should establish whether the change works for real users, remains understandable to the team, and behaves safely under slow networks, unusual data, keyboard input, and different screen sizes.
 
 The best review order follows risk. Start with behavior, then examine semantics and accessibility, responsive layout, performance, and maintainability. A formatting discussion should not hide a broken form or an inaccessible dialog.
+
+In short, review a frontend change in this order:
+
+1. Intended behavior, including awkward states
+2. Document structure and semantics
+3. Keyboard and focus behavior
+4. Responsive layout with hostile content
+5. Core Web Vitals: LCP, INP and CLS
+6. React and TypeScript decisions
+7. Maintainability and tests
 
 ## 1. Confirm the intended behavior
 

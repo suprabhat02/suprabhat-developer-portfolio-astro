@@ -2,6 +2,7 @@
 title: 'Checklist de revisión de código frontend antes de desplegar'
 description: 'Un flujo práctico de revisión para detectar problemas funcionales, de accesibilidad, responsive, rendimiento y mantenibilidad antes de cada lanzamiento.'
 pubDate: 2026-08-27
+updatedDate: 2026-12-23
 heroImage: /images/blog/frontend-code-review-checklist-cover-1600x840.png
 tags: ['Revisión de código', 'Accesibilidad', 'Rendimiento']
 draft: false
@@ -10,6 +11,16 @@ draft: false
 Una revisión de frontend debe responder a algo más grande que "¿compila el código?". Debe determinar si el cambio funciona para usuarios reales, sigue siendo comprensible para el equipo y se comporta con seguridad ante redes lentas, datos raros, entrada por teclado y distintos tamaños de pantalla.
 
 El mejor orden de revisión sigue el riesgo. Empieza por el comportamiento; después revisa semántica y accesibilidad, layout responsive, rendimiento y mantenibilidad. Una discusión sobre formato no debe tapar un formulario roto o un diálogo inaccesible.
+
+En resumen, revisa un cambio de frontend en este orden:
+
+1. Comportamiento previsto, incluidos los estados incómodos
+2. Estructura y semántica del documento
+3. Comportamiento de teclado y foco
+4. Layout responsive con contenido hostil
+5. Core Web Vitals: LCP, INP y CLS
+6. Decisiones de React y TypeScript
+7. Mantenibilidad y pruebas
 
 ## 1. Confirma el comportamiento previsto
 
