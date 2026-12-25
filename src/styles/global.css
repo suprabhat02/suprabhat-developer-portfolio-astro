@@ -1870,7 +1870,6 @@ main {
 .footer-grid nav a {
   color: var(--muted);
   text-decoration: none;
-  text-transform: capitalize;
 }
 .footer-grid nav a:hover {
   color: var(--text);

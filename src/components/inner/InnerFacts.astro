@@ -1,0 +1,27 @@
+---
+/**
+ * Facts ledger for the aside of an inner-page hero: short label and value
+ * pairs on hairline rows. Values are plain text; the page copy carries the
+ * detail and the links.
+ */
+import '../../styles/inner.css';
+
+interface Props {
+  /** Accessible name of the list, for example "At a glance". */
+  label: string;
+  facts: readonly { label: string; value: string }[];
+}
+
+const { label, facts } = Astro.props;
+---
+
+<dl class="in-facts" aria-label={label}>
+  {
+    facts.map((fact) => (
+      <div>
+        <dt>{fact.label}</dt>
+        <dd>{fact.value}</dd>
+      </div>
+    ))
+  }
+</dl>

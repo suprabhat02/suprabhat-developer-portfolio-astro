@@ -9,7 +9,7 @@ import {
   sectionPages,
   type SectionPage,
 } from '../data/pageSeo';
-import { getNextjsServiceSchema, nextjsPage } from '../data/nextjsDevelopment';
+import { getNextjsFaqSchema, nextjsPage } from '../data/nextjsDevelopment';
 import { SITE_URL, NOINDEX_PAGES } from '../config/site';
 import { t } from '../i18n/messages';
 
@@ -62,7 +62,7 @@ const schema = [
         },
       ]
     : []),
-  ...(page === nextjsPage ? [getNextjsServiceSchema('en')] : []),
+  ...(page === nextjsPage ? [getNextjsFaqSchema('en')] : []),
   ...(page === 'services'
     ? [
         {

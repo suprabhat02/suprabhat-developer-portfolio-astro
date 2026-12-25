@@ -1,0 +1,39 @@
+---
+/**
+ * Page-level FAQ for an inner page: the heading sits beside the questions on
+ * wide screens. Uses the same disclosure markup and styles as `FAQList`, and
+ * the page's FAQPage JSON-LD carries the same words.
+ */
+import '../../styles/inner.css';
+
+interface Props {
+  id: string;
+  title: string;
+  items: readonly { q: string; a: string }[];
+}
+
+const { id, title, items } = Astro.props;
+---
+
+<section class="in-section in-faq" aria-labelledby={`${id}-title`}>
+  <div class="in-head">
+    <h2 id={`${id}-title`}>{title}</h2>
+  </div>
+  <div class="faq-list">
+    {
+      items.map((item) => (
+        <details>
+          <summary>
+            {item.q}
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" focusable="false">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
