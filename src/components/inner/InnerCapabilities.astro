@@ -1,0 +1,52 @@
+---
+/**
+ * Capability rows for an inner page: one row per capability, with a scene
+ * that tells its story, a heading, one sentence and a link to the page that
+ * proves it. Rows sit on hairlines instead of cards, and the whole row is
+ * the hover and focus target that replays its scene (`.fx-live`).
+ */
+import LiveScene from '../fx/LiveScene.astro';
+import Icon from '../fx/Icon.astro';
+import type { SceneName } from '../fx/scenes';
+import '../../styles/inner.css';
+
+interface Props {
+  id: string;
+  title: string;
+  lead?: string;
+  items: readonly {
+    id: string;
+    scene: SceneName;
+    title: string;
+    body: string;
+    href: string;
+    linkLabel: string;
+  }[];
+}
+
+const { id, title, lead, items } = Astro.props;
+---
+
+<section class="in-section" aria-labelledby={`${id}-title`}>
+  <div class="in-head">
+    <h2 id={`${id}-title`}>{title}</h2>
+    {lead && <p>{lead}</p>}
+  </div>
+  <ul class="in-caps" role="list">
+    {
+      items.map((item) => (
+        <li class="in-cap fx-live">
+          <LiveScene scene={item.scene} size="sm" class="in-cap-scene" />
+          <div class="in-cap-copy">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+          <a class="in-cap-link" href={item.href}>
+            <span>{item.linkLabel}</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

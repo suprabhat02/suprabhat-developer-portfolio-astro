@@ -1,0 +1,83 @@
+---
+/**
+ * Proof section for an inner page: the first item is the featured one and
+ * takes the larger column; the rest stack beside it. An item can show the
+ * technologies it used and a short, real excerpt from the project.
+ */
+import Icon from '../fx/Icon.astro';
+import LiveScene from '../fx/LiveScene.astro';
+import type { SceneName } from '../fx/scenes';
+import '../../styles/inner.css';
+
+interface Props {
+  id: string;
+  title: string;
+  lead?: string;
+  stackLabel: string;
+  items: readonly {
+    id: string;
+    title: string;
+    body: string;
+    href: string;
+    linkLabel: string;
+    stack?: readonly string[];
+    /** Scene shown at the foot of the item, for the featured one. */
+    scene?: SceneName;
+    code?: { caption: string; source: string };
+  }[];
+}
+
+const { id, title, lead, stackLabel, items } = Astro.props;
+
+/** Code goes in as text; `<pre>` keeps its whitespace exactly. */
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+---
+
+<section class="in-section" aria-labelledby={`${id}-title`}>
+  <div class="in-head">
+    <h2 id={`${id}-title`}>{title}</h2>
+    {lead && <p>{lead}</p>}
+  </div>
+  <div class="in-proof">
+    {
+      items.map((item, index) => (
+        <article
+          class:list={[
+            'in-proof-item',
+            { 'is-featured': index === 0, 'fx-live': Boolean(item.scene) },
+          ]}
+        >
+          <h3>
+            <a href={item.href}>{item.title}</a>
+          </h3>
+          <p>{item.body}</p>
+          {item.stack && (
+            <ul class="in-stack" aria-label={stackLabel}>
+              {item.stack.map((name) => (
+                <li>{name}</li>
+              ))}
+            </ul>
+          )}
+          {item.code && (
+            <figure class="in-code">
+              <pre set:html={`<code>${escapeHtml(item.code.source)}</code>`} />
+              <figcaption>{item.code.caption}</figcaption>
+            </figure>
+          )}
+          {item.scene && (
+            <LiveScene scene={item.scene} class="in-proof-scene" />
+          )}
+          <span class="in-proof-more" aria-hidden="true">
+            {item.linkLabel}
+            <Icon name="arrow-up-right" size={16} />
+          </span>
+        </article>
+      ))
+    }
+  </div>
+</section>
